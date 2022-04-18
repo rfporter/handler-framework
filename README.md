@@ -1,2 +1,2 @@
-# handler-framework
-Simple object-oriented QMH-based framework for LabVIEW 2018
+# Handler Framework
+Simple object-oriented, QMH-based framework.
