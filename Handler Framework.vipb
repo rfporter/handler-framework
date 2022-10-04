@@ -1,7 +1,7 @@
-<VI_Package_Builder_Settings Version="2020.1" Created_Date="2021-01-19 02:00:56" Modified_Date="2022-04-18 17:59:25" Creator="Admin" Comments="" ID="b8d637db92b84a7d5a721eee73a38566">
+<VI_Package_Builder_Settings Version="2020.1" Created_Date="2021-01-19 02:00:56" Modified_Date="2022-10-04 01:41:35" Creator="Admin" Comments="" ID="748b3397315f0d7510996842cdcac45f">
   <Library_General_Settings>
     <Package_File_Name>Handler_Framework</Package_File_Name>
-    <Library_Version>1.0.0.4</Library_Version>
+    <Library_Version>1.0.1.2</Library_Version>
     <Auto_Increment_Version>false</Auto_Increment_Version>
     <Library_Source_Folder>..\builds\Handler Framework\Source Distribution</Library_Source_Folder>
     <Library_Output_Folder>..\builds\Handler Framework</Library_Output_Folder>
@@ -36,7 +36,7 @@
       <Copyright/>
       <Packager>Ryan Porter</Packager>
       <URL>https://github.com/rfporter/handler-framework</URL>
-      <Release_Notes>Initial Release</Release_Notes>
+      <Release_Notes>Set default timeout on dequeue to -1</Release_Notes>
     </Description>
     <Destinations>
       <Toolkit_VIs>
@@ -301,7 +301,7 @@
         <Path>..\builds\Handler Framework\Source Distribution\Utilities\Get Application Build Version.vi</Path>
         <VI_Title/>
       </Items_Data>
-      <GUID>4B0E5357527D3C346E1C6668F06AD776</GUID>
+      <GUID>29D93FA538F6A421012FD5B2E15592ED</GUID>
     </Functions_Palette_Data>
     <Functions_Palette_Data>
       <Parent_Palette_Index>0</Parent_Palette_Index>
@@ -378,7 +378,7 @@
         <Path>..\builds\Handler Framework\Source Distribution\CmdQueue\Dequeue.vi</Path>
         <VI_Title/>
       </Items_Data>
-      <GUID>6DD7D10FEBCA5924A0938A12C7529FD7</GUID>
+      <GUID>9D444DF37F2F7FE670C6054DD9C1B188</GUID>
     </Functions_Palette_Data>
     <Functions_Palette_Data>
       <Parent_Palette_Index>0</Parent_Palette_Index>
@@ -455,7 +455,7 @@
         <Path>..\builds\Handler Framework\Source Distribution\Handler\Launch Process.vi</Path>
         <VI_Title/>
       </Items_Data>
-      <GUID>E874BBFD7E353168144AFA3833F5B553</GUID>
+      <GUID>93C006490F4493E70DAA4C458E90261D</GUID>
     </Functions_Palette_Data>
   </Library_Palette_Definition>
 </VI_Package_Builder_Settings>
