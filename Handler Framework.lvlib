@@ -19,6 +19,13 @@
 	<Item Name="Handler Manager" Type="Folder">
 		<Item Name="MGR Core.lvclass" Type="LVClass" URL="../Manager/MGR Core.lvclass"/>
 	</Item>
+	<Item Name="STD Msg" Type="Folder">
+		<Item Name="Types" Type="Folder">
+			<Item Name="STDERR Message Cluster.ctl" Type="VI" URL="../STDMsg/STDERR Message Cluster.ctl"/>
+			<Item Name="STDOUT Message Cluster.ctl" Type="VI" URL="../STDMsg/STDOUT Message Cluster.ctl"/>
+		</Item>
+		<Item Name="STD Core.lvclass" Type="LVClass" URL="../STDMsg/STD Core.lvclass"/>
+	</Item>
 	<Item Name="Handler.lvclass" Type="LVClass" URL="../Handler/Handler.lvclass"/>
 	<Item Name="App Initialize.vi" Type="VI" URL="../App Initialize.vi"/>
 	<Item Name="App Shutdown.vi" Type="VI" URL="../App Shutdown.vi"/>
