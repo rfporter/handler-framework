@@ -14,6 +14,9 @@
 		<Property Name="server.vi.callsEnabled" Type="Bool">true</Property>
 		<Property Name="server.vi.propertiesEnabled" Type="Bool">true</Property>
 		<Property Name="specify.custom.address" Type="Bool">false</Property>
+		<Item Name="Utilities" Type="Folder">
+			<Item Name="Get Application Build Version.vi" Type="VI" URL="../Utilities/Get Application Build Version.vi"/>
+		</Item>
 		<Item Name="Examples" Type="Folder">
 			<Item Name="Example Main.vi" Type="VI" URL="../Examples/Example Main.vi"/>
 			<Item Name="ExampleDAQHandler.lvclass" Type="LVClass" URL="../Examples/ExampleHandler/ExampleDAQHandler.lvclass"/>
@@ -71,7 +74,7 @@
 				<Item Name="General Error Handler.vi" Type="VI" URL="/&lt;vilib&gt;/Utility/error.llb/General Error Handler.vi"/>
 				<Item Name="Simple Error Handler.vi" Type="VI" URL="/&lt;vilib&gt;/Utility/error.llb/Simple Error Handler.vi"/>
 				<Item Name="Tag Engine.lvlib" Type="Library" URL="/&lt;vilib&gt;/Tag Engine/Tag Engine.lvlib"/>
-				<Item Name="Assert Array Dimension Count.vim" Type="VI" URL="/&lt;vilib&gt;/Utility/TypeAssert/Assert Array Dimension Count.vim"/>
+				<Item Name="Tag Engine Core.lvlib" Type="Library" URL="/&lt;vilib&gt;/Tag Engine/Tag Engine Core.lvlib"/>
 			</Item>
 			<Item Name="System" Type="VI" URL="System">
 				<Property Name="NI.PreserveRelativePath" Type="Bool">true</Property>
@@ -83,6 +86,7 @@
 				<Property Name="App_INI_aliasGUID" Type="Str">{4B227273-69D7-4E19-8240-3343DEDAA298}</Property>
 				<Property Name="App_INI_GUID" Type="Str">{D666F69F-D875-4881-9840-F845E576FE83}</Property>
 				<Property Name="App_serverConfig.httpPort" Type="Int">8002</Property>
+				<Property Name="App_serverType" Type="Int">1</Property>
 				<Property Name="Bld_autoIncrement" Type="Bool">true</Property>
 				<Property Name="Bld_buildCacheID" Type="Str">{C53775F5-79D8-4C22-881F-C47827E1A5D8}</Property>
 				<Property Name="Bld_buildSpecName" Type="Str">Executable</Property>
