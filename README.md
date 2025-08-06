@@ -58,6 +58,7 @@ The verbosity level of a message is specified at Send STDOUT Message VI. The mes
 if the Verbosity Threshold is greater than or equal to the Verbosity Level of the message. 
 
 Example Verbose Levels
+
 0) Critical Message
 1) Important Message
 2) Info message
