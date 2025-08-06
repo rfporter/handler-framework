@@ -11,7 +11,11 @@ Use of Tag Engine is encouraged as an event-based public API for handlers.
 
 Templates to get started quickly.
 
+## Development Environment
 
+Handler framework is developed on LabVIEW 2020 (32-bit).
+
+It should be compatible with later versions of LabVIEW and 64-bit. 
 
 ## STD Message Engine
 
@@ -29,7 +33,9 @@ STDERR: Standard Error Message
 STDERR message is sent by calling Send STDERR Message VI.
 
 STDOUT: Standard Output Message (think printf() in C)
+
 The message contains:
+
 - Source: Who is generating the message. Default is the call chain, recommended is the hanlder name.
 - Type: Type of the message, for example, DEBUG, or WARNING. Default is GENERAL. This field can be used
 for filtering messages.
@@ -65,11 +71,23 @@ Register these events to an event structure to listen for the broadcast STDOUT a
 
 ## Tag Engine
 
+Although not required, it is recommended that handlers use the Tag Engine as thier public API.
+
 ## Command Queue
+
+Every handler is equipped with its own Command Queue. The data type of the queue element is a cluster of command string and variant data.
+
+The queue is initialized with one init command to get the handler's message processing loop started.
 
 ## Shutdown Event
 
+Every handler is equipped with its own Shutdown user event. The Handler Manager Engine will trigger this user event to stop the handler.
+
 ## Handler Manager Engine
+
+Every Handler is registered to the Handler Manager Engine before launch.
+
+The handler manager engine holds the command queues and shutdown events of all handlers. This is primarily used for stopping the handlers gracefully on shutdown.
 
 ## Handler Class
 
@@ -90,4 +108,10 @@ Error Handler
 Launch Handler
 - Optionally asynchrolously call the process VI using Launch Handler VI
 - Otherwise the process VI can be dropped into the block diagram directly
+
+## Building the VIP Package
+
+1- Run the source distribution build specifification.
+2- Open Handler Framework.vipb in VI Package Manager
+3- Build the package.
 
