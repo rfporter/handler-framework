@@ -1,7 +1,7 @@
 # Handler Framework
 Simple QMH-based framework with a sprinkle of OOP.
 
-The intention of this framework is to give some structure to your small to medium sized application.
+The intention behind this framework is to give some structure to your small to medium sized application.
 Break the application into separate, loosely coupled, modules - lets call them handlers.
 Less intimidating to junior developers than OOP frameworks like Actor Framework
 Familiar queued state machine architecture.
