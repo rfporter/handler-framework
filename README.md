@@ -111,7 +111,7 @@ Launch Handler
 
 ## Building the VIP Package
 
-1- Run the source distribution build specifification.
-2- Open Handler Framework.vipb in VI Package Manager
-3- Build the package.
+- Run the source distribution build specifification.
+- Open Handler Framework.vipb in VI Package Manager
+- Build the package.
 
