@@ -1,7 +1,7 @@
-<VI_Package_Builder_Settings Version="2020.1" Created_Date="2021-01-19 02:00:56" Modified_Date="2026-11-24 23:24:42" Creator="Admin" Comments="" ID="143fab67ba8bace2e5143d3c2f6c024b">
+<VI_Package_Builder_Settings Version="2020.1" Created_Date="2021-01-19 02:00:56" Modified_Date="2026-11-25 06:23:34" Creator="Admin" Comments="" ID="4e3d8e99b7b138749be1680b1a4760c5">
   <Library_General_Settings>
     <Package_File_Name>Handler_Framework</Package_File_Name>
-    <Library_Version>1.4.1.1</Library_Version>
+    <Library_Version>1.4.1.2</Library_Version>
     <Auto_Increment_Version>false</Auto_Increment_Version>
     <Library_Source_Folder>..\builds\Handler Framework\Source Distribution</Library_Source_Folder>
     <Library_Output_Folder>..\builds\Handler Framework</Library_Output_Folder>
@@ -31,7 +31,29 @@
     <VI_Package_Configuration_File>Handler Framework.vipc</VI_Package_Configuration_File>
     <Description>
       <One_Line_Description_Summary>Simple object-oriented, QMH-based framework</One_Line_Description_Summary>
-      <Description>Simple object-oriented, QMH-based framework</Description>
+      <Description>Handler Framework is a simple QMH-based framework with a sprinkle of OOP.
+
+The intention behind this framework is to give some structure to your small to medium sized application.
+Break the application into separate, loosely coupled, modules - lets call them handlers.
+Less intimidating to junior developers than OOP frameworks like Actor Framework
+Familiar queued state machine architecture.
+Standardized startup, shutdown, error handling and reporting.
+
+Use of Tag Engine is encouraged as an event-based public API for handlers.
+
+Templates to get started quickly.
+
+Features
+
+- Handlers: each module is a child class of the Handler class, running its own queued message handler with a command queue and a Stop Event.
+- Standard life cycle: Pre-Launch Init, Launch Process, Process and Destruct. A handler that fails to initialize is never launched.
+- Handler Manager: a registry of all handlers. Look a handler up by name, or stop one or all of them gracefully with a timeout.
+- STD Message Engine: application-wide STDOUT (printf-style, filtered by verbosity) and STDERR (errors) messages, broadcast as user events.
+- Standard error handling: every handler forwards its errors to STDERR with its name and current case.
+- Templates: Process_Template.vi for a handler's Process VI, UI_Template.vi for a UI loop.
+- Tag Engine integration: handlers publish their public API as tags.
+
+This library is open source and licensed under BSD 2-Clause.</Description>
       <Copyright>Copyright (c) 2026, Ryan Porter</Copyright>
       <Packager>Ryan Porter</Packager>
       <URL>https://github.com/rfporter/handler-framework</URL>
@@ -315,7 +337,7 @@
         <Path>..\builds\Handler Framework\Source Distribution\Tools</Path>
         <VI_Title/>
       </Items_Data>
-      <GUID>C70FD1CC73FC8D32C4D317D3B49656B3</GUID>
+      <GUID>1B69A943A0BB1CDDA05E440B1EE8FF63</GUID>
     </Functions_Palette_Data>
     <Functions_Palette_Data>
       <Parent_Palette_Index>0</Parent_Palette_Index>
@@ -392,7 +414,7 @@
         <Path>..\builds\Handler Framework\Source Distribution\CmdQueue\Dequeue.vi</Path>
         <VI_Title/>
       </Items_Data>
-      <GUID>1049C7E6210501AABD4E43668CE53EA1</GUID>
+      <GUID>17F6F1FB90C24A5ADC708DF7AA8DA3C5</GUID>
     </Functions_Palette_Data>
     <Functions_Palette_Data>
       <Parent_Palette_Index>0</Parent_Palette_Index>
@@ -497,7 +519,7 @@
         <Path>..\builds\Handler Framework\Source Distribution\Handler\Error Handler.vi</Path>
         <VI_Title/>
       </Items_Data>
-      <GUID>305C12F509815C97E9FB107781793A2B</GUID>
+      <GUID>02BA1CDBF8B83751522B5725734E507F</GUID>
     </Functions_Palette_Data>
     <Functions_Palette_Data>
       <Parent_Palette_Index>0</Parent_Palette_Index>
@@ -588,7 +610,7 @@
         <Path>..\builds\Handler Framework\Source Distribution\STDMsg\Send STDOUT Message.vi</Path>
         <VI_Title/>
       </Items_Data>
-      <GUID>B427CC3EAD6C37FAE5421ED474DFAC66</GUID>
+      <GUID>0A0F8A8A6A4930ED2710B8383E0E6DDA</GUID>
     </Functions_Palette_Data>
     <Functions_Palette_Data>
       <Parent_Palette_Index>0</Parent_Palette_Index>
@@ -609,7 +631,7 @@
         <Synchronyze_with_Directory>false</Synchronyze_with_Directory>
         <Synchronize_Directory_Path/>
       </Synchronization_Info>
-      <GUID>CF1A33C2A32CA0F5CA5C2DDBB4BD24A1</GUID>
+      <GUID>01A14B502D20DC9DF5C7711C1A8519EC</GUID>
     </Functions_Palette_Data>
   </Library_Palette_Definition>
 </VI_Package_Builder_Settings>
