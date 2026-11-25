@@ -1,0 +1,5 @@
+== Project description
+
+Handler Framework is a simple QMH-based framework for LabVIEW 2020 and later. Also holds Process_Template.vi, the starting point for a handler's Process VI, and UI_Template.vi.
+
+include::../../THIRD-PARTY-NOTICES.adoc[leveloffset=+2]

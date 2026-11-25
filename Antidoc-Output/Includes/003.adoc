@@ -1,0 +1,78 @@
+== Classes overview
+
+This project contains 3 classes and 0 interface.
+
+.Classes list
+[cols="", %autowidth, frame=all, grid=all, stripes=none]
+|===
+|Classes |Interfaces
+
+|<<MGR Core.lvclass>>
+|
+
+|<<STD Core.lvclass>>
+|
+
+|<<Handler.lvclass>>
+|
+|===
+
+[plantuml, format="svg", align="center"]
+....
+@startuml
+set namespaceSeparator :
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassBorderColor #555555
+skinparam ClassFontColor #000000
+skinparam ClassHeaderBackgroundColor #808080
+
+skinparam top to bottom direction
+class "Handler Framework.lvlib:MGR Core" {
+{field} -HandlerNames : Array of String
+{field} -ShutdownEvents : Array of NoType
+{field} -CmdQueues : Array of NoType
+{static} {method} -Get DVR()
+{static} {method} +Lookup Handler()
+{static} {method} +Get Handler Names()
+{static} {method} +Register Handler()
+{static} {method} +Stop Handler()
+{static} {method} +Stop All Handlers()
+{static} {method} +Destruct()
+
+}
+
+
+class "Handler Framework.lvlib:STD Core" {
+{field} -Verbosity Threshold : I32
+{field} -STDOUT Event : NoType
+{field} -STDERR Event : NoType
+{static} {method} -Get DVR()
+{static} {method} +Get Events()
+{static} {method} +Set Verbosity()
+{static} {method} +Send STDERR Message()
+{static} {method} +Send STDOUT Message()
+{static} {method} +Destruct()
+
+}
+
+
+class "Handler Framework.lvlib:Handler" {
+{field} +Stop Event : NoType
+{field} +CmdQueue : NoType
+{field} +Name : String
+{field} +CurrentCase : String
+{static} {method} -Process Wrapper()
+{method} +Error Handler()
+{method} +Dequeue Cmd()
+{method} +Launch Process()
+{method} +Pre-Launch Init()
+{method} #Build Tags()
+{method} +Process()
+{method} +Destruct()
+
+}
+
+
+
+@enduml
+....

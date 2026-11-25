@@ -1,0 +1,189 @@
+== +++Handler.lvclass+++
+
+
+*Responsibility:*
+Base class for handlers: independent modules that each run their own queued message handler.
+
+A handler owns a name, a Stop Event (the user event that tells it to shut down), a command queue (a cmd string and a variant value per element), and the command it is currently processing.
+
+Lifecycle:
+1. Pre-Launch Init: create the Stop Event and command queue, register with the Handler Manager, build tags.
+2. Launch Process: start Process asynchronously.
+3. Process: an event loop and a message loop run until the Stop Event fires.
+4. Destruct: release the Stop Event and command queue.
+
+Create a child class for each handler. Override Process (start from Process_Template.vi) and, if needed, Build Tags and Error Handler.
+
+*Version:* 1.0.0.1
+
+[plantuml, format="svg", align="center"]
+....
+@startuml
+set namespaceSeparator :
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassBorderColor #555555
+skinparam ClassFontColor #000000
+skinparam ClassHeaderBackgroundColor #808080
+
+skinparam top to bottom direction
+class "Handler Framework.lvlib:Handler" {
+{field} +Stop Event : NoType
+{field} +CmdQueue : NoType
+{field} +Name : String
+{field} +CurrentCase : String
+{static} {method} -Process Wrapper()
+{method} +Error Handler()
+{method} +Dequeue Cmd()
+{method} +Launch Process()
+{method} +Pre-Launch Init()
+{method} #Build Tags()
+{method} +Process()
+{method} +Destruct()
+
+}
+
+
+
+@enduml
+....
+
+=== Methods
+
+.Functions (non private scope only)
+[cols="<.<4a,<.<8a,<.<12d,<.<1a,<.<1a,<.<1a", %autowidth, frame=all, grid=all, stripes=none]
+|===
+|Name |Connector pane |Description |S. |R. |I.
+
+|+++Read Name+++
+
+|image::Handler Framework.lvlib-Handler.lvclass-Read Name.vi.png[Handler Framework.lvlib:Handler.lvclass:Read Name.vi]
+|Returns the handler's name.
+
+The name is set by Pre-Launch Init and is the key the handler is registered under in the Handler Manager.
+|image::empty.png[empty.png]
+|image::reentrancy-preallocated.png[reentrancy-preallocated.png]
+|image::inlined.png[inlined.png]
+
+|+++Read CmdQueue+++
+
+|image::Handler Framework.lvlib-Handler.lvclass-Read CmdQueue.vi.png[Handler Framework.lvlib:Handler.lvclass:Read CmdQueue.vi]
+|Returns the handler's command queue, created by Pre-Launch Init.
+
+Use it with the CmdQueue VIs to send commands to this handler.
+|image::empty.png[empty.png]
+|image::reentrancy-preallocated.png[reentrancy-preallocated.png]
+|image::inlined.png[inlined.png]
+
+|+++Read Stop Event+++
+
+|image::Handler Framework.lvlib-Handler.lvclass-Read Stop Event.vi.png[Handler Framework.lvlib:Handler.lvclass:Read Stop Event.vi]
+|Returns the handler's Stop Event, the user event that tells the handler to shut down.
+
+Generate the event with TRUE to stop the handler. Stop Handler and Stop All Handlers do this for you.
+|image::empty.png[empty.png]
+|image::reentrancy-preallocated.png[reentrancy-preallocated.png]
+|image::inlined.png[inlined.png]
+
+|+++Read CurrentCase+++
+
+|image::Handler Framework.lvlib-Handler.lvclass-Read CurrentCase.vi.png[Handler Framework.lvlib:Handler.lvclass:Read CurrentCase.vi]
+|Returns the command most recently dequeued by Dequeue Cmd, that is, the case the message loop is running.
+
+Error Handler reports it as the State of STDERR messages.
+|image::empty.png[empty.png]
+|image::reentrancy-preallocated.png[reentrancy-preallocated.png]
+|image::inlined.png[inlined.png]
+
+|+++Error Handler+++
+
+|image::Handler Framework.lvlib-Handler.lvclass-Error Handler.vi.png[Handler Framework.lvlib:Handler.lvclass:Error Handler.vi]
+|Call at the end of every message-loop iteration.
+
+If error in holds an error, sends it to STDERR with Send STDERR Message, using the handler's Name as Source and CurrentCase as State, then clears it so the loop keeps running. Warnings are cleared without being sent.
+
+Override to add handler-specific error handling. Call the parent method to keep the STDERR reporting.
+|image::empty.png[empty.png]
+|image::reentrancy-shared.png[reentrancy-shared.png]
+|image::empty.png[empty.png]
+
+|+++Dequeue Cmd+++
+
+|image::Handler Framework.lvlib-Handler.lvclass-Dequeue Cmd.vi.png[Handler Framework.lvlib:Handler.lvclass:Dequeue Cmd.vi]
+|Waits for the next command on the handler's command queue and returns its cmd string and variant value.
+
+Also stores cmd as the handler's CurrentCase, so Error Handler can report which case failed.
+
+timeout in ms defaults to -1 (wait forever). timed out? is TRUE if no command arrived in time.
+|image::empty.png[empty.png]
+|image::reentrancy-shared.png[reentrancy-shared.png]
+|image::empty.png[empty.png]
+
+|+++Launch Process+++
+
+|image::Handler Framework.lvlib-Handler.lvclass-Launch Process.vi.png[Handler Framework.lvlib:Handler.lvclass:Launch Process.vi]
+|Starts the handler's Process VI asynchronously (call-and-forget, through Process Wrapper) and returns immediately.
+
+Does nothing if error in holds an error. Wire it after Pre-Launch Init so that a handler whose initialization or registration failed is not started.
+
+As an alternative, place the handler's Process VI directly on a block diagram.
+|image::empty.png[empty.png]
+|image::empty.png[empty.png]
+|image::empty.png[empty.png]
+
+|+++Pre-Launch Init+++
+
+|image::Handler Framework.lvlib-Handler.lvclass-Pre-Launch Init.vi.png[Handler Framework.lvlib:Handler.lvclass:Pre-Launch Init.vi]
+|Prepares a handler before launch:
+- creates its Stop Event and its command queue, with an init command already queued
+- registers both with the Handler Manager under HandlerName
+- stores the name, Stop Event and queue in the handler
+- calls Build Tags
+
+If error in holds an error, nothing is created. If registration fails (for example error 538003, duplicate name), the new Stop Event and queue are released and the error is returned, so Launch Process does not start the handler.
+|image::empty.png[empty.png]
+|image::reentrancy-shared.png[reentrancy-shared.png]
+|image::empty.png[empty.png]
+
+|+++Build Tags+++
+
+|image::Handler Framework.lvlib-Handler.lvclass-Build Tags.vi.png[Handler Framework.lvlib:Handler.lvclass:Build Tags.vi]
+|Override to create the handler's Tag Engine tags, its public API.
+
+Called by Pre-Launch Init after the handler is registered. The base implementation does nothing.
+|image::scope-protected.png[scope-protected.png]
+|image::reentrancy-shared.png[reentrancy-shared.png]
+|image::empty.png[empty.png]
+
+|+++Process+++
+
+|image::Handler Framework.lvlib-Handler.lvclass-Process.vi.png[Handler Framework.lvlib:Handler.lvclass:Process.vi]
+|The handler's message-handling loop. The base implementation does nothing.
+
+Override it in every handler, starting from Process_Template.vi. The template runs an event loop that turns the Stop Event into a shutdown command, and a message loop (Dequeue Cmd, case structure, Error Handler). Destruct runs after both loops end.
+|image::empty.png[empty.png]
+|image::reentrancy-shared.png[reentrancy-shared.png]
+|image::empty.png[empty.png]
+
+|+++Destruct+++
+
+|image::Handler Framework.lvlib-Handler.lvclass-Destruct.vi.png[Handler Framework.lvlib:Handler.lvclass:Destruct.vi]
+|Releases the handler's Stop Event and command queue. Call it as the last step of Process, after the handler's loops have stopped.
+
+It does not remove the handler from the Handler Manager; Stop Handler and Stop All Handlers do that. Errors from releasing the references are not reported; error in passes through unchanged.
+|image::empty.png[empty.png]
+|image::reentrancy-shared.png[reentrancy-shared.png]
+|image::empty.png[empty.png]
+|===
+
+**S**cope: image:scope-protected.png[] -> Protected | image:scope-community.png[] -> Community
+
+**R**eentrancy: image:reentrancy-preallocated.png[] -> Preallocated reentrancy | image:reentrancy-shared.png[] -> Shared reentrancy
+
+**I**nlining: image:inlined.png[] -> Inlined
+
+=== Class Constant VIs
+
+[NOTE]
+====
+No Constant VIs Found
+====

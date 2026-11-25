@@ -1,0 +1,140 @@
+== +++Handler Framework.lvlib+++
+
+
+*Responsibility:*
+Handler Framework: a simple QMH-based framework with a sprinkle of OOP, for small to medium LabVIEW applications.
+
+Split the application into loosely coupled handlers. Each handler is a queued message handler with standard startup, shutdown, error handling and reporting.
+
+Contents:
+- Handler class: the base class every handler inherits from.
+- Handler Manager (MGR Core class): the registry of handlers, used for lookup and graceful shutdown.
+- STD Message Engine (STD Core class): application-wide STDOUT and STDERR messages.
+- CmdQueue VIs: each handler's command queue.
+- App Initialize and App Shutdown.
+
+Tag Engine is recommended as each handler's public API.
+
+Error codes:
+538000 - handler not found
+538001 - timed out waiting for handlers to stop
+538003 - a handler with that name is already registered
+538005 - unknown command (raised by the Process and UI templates)
+
+*Version:* 1.0.0.0
+
+.Nested libraries
+[cols="", %autowidth, frame=all, grid=all, stripes=none]
+|===
+|Name |Type
+
+|<<MGR Core.lvclass>>
+|LVClass
+
+|<<STD Core.lvclass>>
+|LVClass
+
+|<<Handler.lvclass>>
+|LVClass
+|===
+
+=== Functions
+
+.Functions (non private scope only)
+[cols="<.<4a,<.<8a,<.<12d,<.<1a,<.<1a,<.<1a", %autowidth, frame=all, grid=all, stripes=none]
+|===
+|Name |Connector pane |Description |S. |R. |I.
+
+|+++Create CmdQueue+++
+
+|image::Handler Framework.lvlib-Create CmdQueue.vi.png[Handler Framework.lvlib:Create CmdQueue.vi]
+|Creates a new, unnamed command queue. Each element is a cluster of a cmd string and a variant value.
+
+If Enqueue init (T) is TRUE, an "init" command is queued, so the message loop runs its init case first.
+|image::empty.png[empty.png]
+|image::empty.png[empty.png]
+|image::empty.png[empty.png]
+
+|+++Enqueue Multiple+++
+
+|image::Handler Framework.lvlib-Enqueue Multiple.vi.png[Handler Framework.lvlib:Enqueue Multiple.vi]
+|Adds several commands to a command queue, in array order.
+
+Values[i] is sent with Commands[i]. A command with no matching value gets an empty variant.
+|image::empty.png[empty.png]
+|image::reentrancy-preallocated.png[reentrancy-preallocated.png]
+|image::inlined.png[inlined.png]
+
+|+++Enqueue Single+++
+
+|image::Handler Framework.lvlib-Enqueue Single.vi.png[Handler Framework.lvlib:Enqueue Single.vi]
+|Adds one command, with an optional variant Value, to a command queue.
+
+If High Priority is TRUE, the command goes to the front of the queue and runs next.
+|image::empty.png[empty.png]
+|image::reentrancy-preallocated.png[reentrancy-preallocated.png]
+|image::inlined.png[inlined.png]
+
+|+++Dequeue+++
+
+|image::Handler Framework.lvlib-Dequeue.vi.png[Handler Framework.lvlib:Dequeue.vi]
+|Waits for the next element on a command queue and returns its cmd and value.
+
+- If the wait times out, cmd is "idle" and timed out? is TRUE.
+- If the dequeue fails, for example because the queue was released, cmd is "shutdown", so the message loop stops.
+
+timeout in ms defaults to -1 (wait forever).
+|image::empty.png[empty.png]
+|image::reentrancy-preallocated.png[reentrancy-preallocated.png]
+|image::inlined.png[inlined.png]
+
+|+++Destroy CmdQueue+++
+
+|image::Handler Framework.lvlib-Destroy CmdQueue.vi.png[Handler Framework.lvlib:Destroy CmdQueue.vi]
+|Releases a command queue with force destroy: the queue is destroyed even if other references to it exist, and any commands still in it are discarded.
+
+Runs even if error in holds an error.
+|image::empty.png[empty.png]
+|image::reentrancy-preallocated.png[reentrancy-preallocated.png]
+|image::inlined.png[inlined.png]
+
+|+++App Initialize+++
+
+|image::Handler Framework.lvlib-App Initialize.vi.png[Handler Framework.lvlib:App Initialize.vi]
+|Call once at application start, before launching any handler:
+- initializes the Tag Engine and creates the AppVersion and AppName tags
+- sets the STD Message Engine verbosity threshold (default 1)
+- initializes the Handler Manager through Stop All Handlers, which also stops any handlers still registered
+- creates a Stop Event and a command queue (with init queued) for the main VI, returned as Main Stop Event and Main CmdQueue
+
+The calling VI takes ownership of the Tag Engine, STD Message Engine and Handler Manager data, which are released when it stops. Call it from the VI that runs for the life of the application.
+|image::empty.png[empty.png]
+|image::empty.png[empty.png]
+|image::empty.png[empty.png]
+
+|+++App Shutdown+++
+
+|image::Handler Framework.lvlib-App Shutdown.vi.png[Handler Framework.lvlib:App Shutdown.vi]
+|Call once at application end:
+- stops all handlers (Stop All Handlers, timeout default 20000 ms)
+- deletes the Handler Manager registry, the Tag Engine and the STD Message Engine
+- in a built application, quits LabVIEW
+
+Runs even if error in holds an error. error out combines the errors from these steps with error in.
+|image::empty.png[empty.png]
+|image::empty.png[empty.png]
+|image::empty.png[empty.png]
+|===
+
+**S**cope: image:scope-protected.png[] -> Protected | image:scope-community.png[] -> Community
+
+**R**eentrancy: image:reentrancy-preallocated.png[] -> Preallocated reentrancy | image:reentrancy-shared.png[] -> Shared reentrancy
+
+**I**nlining: image:inlined.png[] -> Inlined
+
+=== Library Constant VIs
+
+[NOTE]
+====
+No Constant VIs Found
+====

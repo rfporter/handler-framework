@@ -1,7 +1,7 @@
-<VI_Package_Builder_Settings Version="2020.1" Created_Date="2021-01-19 02:00:56" Modified_Date="2026-11-16 06:20:43" Creator="Admin" Comments="" ID="829dcfb290867ce9d873efdb64dc8579">
+<VI_Package_Builder_Settings Version="2020.1" Created_Date="2021-01-19 02:00:56" Modified_Date="2026-11-24 23:24:42" Creator="Admin" Comments="" ID="143fab67ba8bace2e5143d3c2f6c024b">
   <Library_General_Settings>
     <Package_File_Name>Handler_Framework</Package_File_Name>
-    <Library_Version>1.3.2.2</Library_Version>
+    <Library_Version>1.4.1.1</Library_Version>
     <Auto_Increment_Version>false</Auto_Increment_Version>
     <Library_Source_Folder>..\builds\Handler Framework\Source Distribution</Library_Source_Folder>
     <Library_Output_Folder>..\builds\Handler Framework</Library_Output_Folder>
@@ -35,7 +35,7 @@
       <Copyright>Copyright (c) 2026, Ryan Porter</Copyright>
       <Packager>Ryan Porter</Packager>
       <URL>https://github.com/rfporter/handler-framework</URL>
-      <Release_Notes>Bump Tag Engine to v2.2.0.1</Release_Notes>
+      <Release_Notes>Code cleanup and documentation</Release_Notes>
     </Description>
     <Destinations>
       <Toolkit_VIs>
@@ -315,7 +315,7 @@
         <Path>..\builds\Handler Framework\Source Distribution\Tools</Path>
         <VI_Title/>
       </Items_Data>
-      <GUID>C3BCFAD2CDBBE9E43B85EC07FAB832F3</GUID>
+      <GUID>C70FD1CC73FC8D32C4D317D3B49656B3</GUID>
     </Functions_Palette_Data>
     <Functions_Palette_Data>
       <Parent_Palette_Index>0</Parent_Palette_Index>
@@ -392,7 +392,7 @@
         <Path>..\builds\Handler Framework\Source Distribution\CmdQueue\Dequeue.vi</Path>
         <VI_Title/>
       </Items_Data>
-      <GUID>EC26378B15F4B1FA2EA7B02EC495A62A</GUID>
+      <GUID>1049C7E6210501AABD4E43668CE53EA1</GUID>
     </Functions_Palette_Data>
     <Functions_Palette_Data>
       <Parent_Palette_Index>0</Parent_Palette_Index>
@@ -497,7 +497,7 @@
         <Path>..\builds\Handler Framework\Source Distribution\Handler\Error Handler.vi</Path>
         <VI_Title/>
       </Items_Data>
-      <GUID>F40C57284734A5430D45C2BA2C04C77C</GUID>
+      <GUID>305C12F509815C97E9FB107781793A2B</GUID>
     </Functions_Palette_Data>
     <Functions_Palette_Data>
       <Parent_Palette_Index>0</Parent_Palette_Index>
@@ -588,7 +588,7 @@
         <Path>..\builds\Handler Framework\Source Distribution\STDMsg\Send STDOUT Message.vi</Path>
         <VI_Title/>
       </Items_Data>
-      <GUID>57A7153E43AC4D9F58D9E6C3BC78DF47</GUID>
+      <GUID>B427CC3EAD6C37FAE5421ED474DFAC66</GUID>
     </Functions_Palette_Data>
     <Functions_Palette_Data>
       <Parent_Palette_Index>0</Parent_Palette_Index>
@@ -609,7 +609,7 @@
         <Synchronyze_with_Directory>false</Synchronyze_with_Directory>
         <Synchronize_Directory_Path/>
       </Synchronization_Info>
-      <GUID>B4AE0D4051266F127EF1238931C276BD</GUID>
+      <GUID>CF1A33C2A32CA0F5CA5C2DDBB4BD24A1</GUID>
     </Functions_Palette_Data>
   </Library_Palette_Definition>
 </VI_Package_Builder_Settings>

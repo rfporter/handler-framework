@@ -1,0 +1,132 @@
+== +++MGR Core.lvclass+++
+
+
+*Responsibility:*
+Handler Manager: the application-wide registry of handlers, held in a data value reference.
+
+Stores each handler's name, Stop Event and command queue. Pre-Launch Init adds handlers (Register Handler); Stop Handler and Stop All Handlers stop them and remove them. Lookup Handler returns a handler's command queue and Stop Event by name.
+
+Error codes:
+538000 - handler not found
+538001 - timed out waiting for handlers to stop
+538003 - a handler with that name is already registered
+
+*Version:* 1.0.0.0
+
+[plantuml, format="svg", align="center"]
+....
+@startuml
+set namespaceSeparator :
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassBorderColor #555555
+skinparam ClassFontColor #000000
+skinparam ClassHeaderBackgroundColor #808080
+
+skinparam top to bottom direction
+class "Handler Framework.lvlib:MGR Core" {
+{field} -HandlerNames : Array of String
+{field} -ShutdownEvents : Array of NoType
+{field} -CmdQueues : Array of NoType
+{static} {method} -Get DVR()
+{static} {method} +Lookup Handler()
+{static} {method} +Get Handler Names()
+{static} {method} +Register Handler()
+{static} {method} +Stop Handler()
+{static} {method} +Stop All Handlers()
+{static} {method} +Destruct()
+
+}
+
+
+
+@enduml
+....
+
+=== Methods
+
+.Functions (non private scope only)
+[cols="<.<4a,<.<8a,<.<12d,<.<1a,<.<1a,<.<1a", %autowidth, frame=all, grid=all, stripes=none]
+|===
+|Name |Connector pane |Description |S. |R. |I.
+
+|+++Lookup Handler+++
+
+|image::Handler Framework.lvlib-MGR Core.lvclass-Lookup Handler.vi.png[Handler Framework.lvlib:MGR Core.lvclass:Lookup Handler.vi]
+|Finds a registered handler by name and returns its Stop Event, command queue and index in the registry. Names are compared case-insensitively.
+
+If no handler has that name, Found? is FALSE and error 538000 is returned.
+|image::empty.png[empty.png]
+|image::empty.png[empty.png]
+|image::empty.png[empty.png]
+
+|+++Get Handler Names+++
+
+|image::Handler Framework.lvlib-MGR Core.lvclass-Get Handler Names.vi.png[Handler Framework.lvlib:MGR Core.lvclass:Get Handler Names.vi]
+|Returns the names of all registered handlers.
+|image::empty.png[empty.png]
+|image::empty.png[empty.png]
+|image::empty.png[empty.png]
+
+|+++Register Handler+++
+
+|image::Handler Framework.lvlib-MGR Core.lvclass-Register Handler.vi.png[Handler Framework.lvlib:MGR Core.lvclass:Register Handler.vi]
+|Adds a handler's name, Stop Event and command queue to the registry. Called by Pre-Launch Init.
+
+Names are case-insensitive and must be unique. If the name is already registered, the registry is left unchanged and error 538003 is returned. The check and the insert happen under one lock, so two handlers cannot register the same name at the same time.
+|image::empty.png[empty.png]
+|image::empty.png[empty.png]
+|image::empty.png[empty.png]
+
+|+++Stop Handler+++
+
+|image::Handler Framework.lvlib-MGR Core.lvclass-Stop Handler.vi.png[Handler Framework.lvlib:MGR Core.lvclass:Stop Handler.vi]
+|Stops one handler and removes it from the registry.
+
+Generates the handler's Stop Event, then checks every 100 ms until its Stop Event and command queue have been released (the handler's Destruct has run). On success removes the handler from the registry and returns Stopped? TRUE.
+
+Errors:
+- 538000: no handler with that name is registered.
+- 538001: the handler did not stop within the timeout. It stays registered.
+
+timeout in ms is capped at 120000.
+|image::empty.png[empty.png]
+|image::empty.png[empty.png]
+|image::empty.png[empty.png]
+
+|+++Stop All Handlers+++
+
+|image::Handler Framework.lvlib-MGR Core.lvclass-Stop All Handlers.vi.png[Handler Framework.lvlib:MGR Core.lvclass:Stop All Handlers.vi]
+|Stops every registered handler, typically at application shutdown.
+
+Generates every handler's Stop Event, then checks every 100 ms until all Stop Events and command queues have been released. If all handlers stop, clears the registry and returns All Stopped? TRUE.
+
+On timeout, removes the handlers that stopped, keeps the ones still running in the registry, and returns error 538001 naming them.
+
+timeout in ms is capped at 120000.
+|image::empty.png[empty.png]
+|image::empty.png[empty.png]
+|image::empty.png[empty.png]
+
+|+++Destruct+++
+
+|image::Handler Framework.lvlib-MGR Core.lvclass-Destruct.vi.png[Handler Framework.lvlib:MGR Core.lvclass:Destruct.vi]
+|Deletes the handler registry.
+
+Does not stop any handler; call Stop All Handlers first. A later call to any Handler Manager VI starts a new, empty registry.
+|image::empty.png[empty.png]
+|image::empty.png[empty.png]
+|image::empty.png[empty.png]
+|===
+
+**S**cope: image:scope-protected.png[] -> Protected | image:scope-community.png[] -> Community
+
+**R**eentrancy: image:reentrancy-preallocated.png[] -> Preallocated reentrancy | image:reentrancy-shared.png[] -> Shared reentrancy
+
+**I**nlining: image:inlined.png[] -> Inlined
+
+=== Class Constant VIs
+
+[NOTE]
+====
+No Constant VIs Found
+====

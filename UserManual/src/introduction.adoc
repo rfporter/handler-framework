@@ -1,0 +1,37 @@
+== Introduction
+
+{product} gives a small to medium LabVIEW application a simple structure. The application is split
+into separate, loosely coupled modules called *handlers*. Each handler is a queued message
+handler (QMH) with its own command queue, wrapped in a LabVIEW class with a little object
+orientation.
+
+The framework is meant to be less intimidating to developers new to LabVIEW than OOP frameworks
+such as the Actor Framework, while keeping the familiar queued state machine architecture. It
+standardizes how handlers start, stop, handle errors and report messages.
+
+=== What's included
+
+* *Handler class*: the base class for handlers. A handler is a child class that overrides the
+  Process VI, starting from a template.
+* *Handler Manager*: a registry of every running handler, used to find a handler by name and to
+  stop all handlers gracefully at shutdown.
+* *STD Message Engine*: application-wide STDOUT and STDERR messages, broadcast as user events, for
+  logging and error reporting.
+* *CmdQueue VIs*: create, use and destroy a handler's command queue.
+* *App Initialize and App Shutdown*: start and stop the framework from the application's main VI.
+* *Templates*: Process_Template.vi for a handler's Process VI, and UI_Template.vi for a UI loop.
+
+{product} works with Tag Engine: handlers are encouraged to publish their public API as tags.
+
+=== Requirements
+
+* LabVIEW 2020 or later
+* Tag Engine (`tag_engine`) 2.2.0.1 or later
+* JSONtext (`jdp_science_jsontext`) 1.9.1.125 or later
+
+VI Package Manager installs the dependencies with the package.
+
+=== Installation
+
+Install the {product} package with VI Package Manager. The VIs are then on the
+menu:Functions[Addons > {product}] palette.

@@ -1,0 +1,121 @@
+== Concepts
+
+=== Handlers
+
+A handler is one module of the application, such as a data acquisition loop, a logger or an
+instrument driver. In code it is a child class of the *Handler* class, which holds:
+
+* *Name*: the name the handler is registered under. Names must be unique and are not
+  case-sensitive.
+* *Command queue*: the queue the handler receives its commands on. Each element is a cluster of
+  a command string and a variant value.
+* *Stop Event*: a user event that tells the handler to shut down.
+* *CurrentCase*: the command the handler is processing, used in error reports.
+
+Read them with the Property Node on the Handler palette, or with the Read accessors.
+
+=== Life cycle
+
+. *Pre-Launch Init* creates the Stop Event and the command queue, queues an `init` command,
+  registers the handler with the Handler Manager and calls *Build Tags*.
+. *Launch Process* starts the handler's *Process* VI asynchronously and returns at once. You can
+  also place the Process VI directly on a block diagram instead.
+. *Process* runs the handler's loops until it is told to stop.
+. *Destruct* releases the Stop Event and the command queue, as the last step of Process.
+
+If Pre-Launch Init fails, for example because the name is already registered (error 538003), it
+cleans up and returns the error. Launch Process does nothing when its error in holds an error, so
+a handler that failed to initialize is never started.
+
+=== The Process VI
+
+Every handler overrides Process, starting from *Process_Template.vi*. The template has two loops:
+
+* The *Event Handling Loop* waits for the handler's Stop Event. When it fires, the loop queues a
+  `shutdown` command and stops.
+* The *Message Handling Loop* calls *Dequeue Cmd* and runs the case for the command:
+** `init` runs first, because Pre-Launch Init queued it.
+** `idle` runs when Dequeue Cmd times out.
+** `close`, `exit` and `shutdown` generate the Stop Event, so both loops stop.
+** The Default case raises error 538005 for an unknown command.
+
+*Error Handler* runs at the end of every iteration. It sends any error to STDERR, with the
+handler's name and current case, and clears it so the loop keeps running. Override Error Handler
+to add your own error handling.
+
+=== Commands
+
+Other code sends a handler commands through its command queue. Get the queue with *Lookup
+Handler* (by name) or from the handler object, then call *Enqueue*:
+
+* *Enqueue Single* adds one command with an optional variant value. With High Priority set, the
+  command goes to the front of the queue.
+* *Enqueue Multiple* adds an array of commands in order.
+
+=== The Handler Manager
+
+The Handler Manager is a registry of every handler's name, Stop Event and command queue.
+
+* *Register Handler* adds a handler. Pre-Launch Init calls it.
+* *Lookup Handler* finds a handler by name. *Get Handler Names* lists them all.
+* *Stop Handler* stops one handler: it generates the handler's Stop Event, waits until the handler
+  has released its references, and removes it from the registry.
+* *Stop All Handlers* does the same for every handler, usually at shutdown. On timeout it keeps
+  the handlers that are still running registered and names them in the error.
+
+Handlers are expected to stop only when the Handler Manager asks them to.
+
+=== The STD Message Engine
+
+The STD Message Engine broadcasts two kinds of messages to the whole application as user events.
+
+* *STDOUT*, sent with *Send STDOUT Message*, works like `printf`. A message has a Source, a Type
+  (default GENERAL, useful for filtering), the text, a timestamp and a Verbosity Level.
+* *STDERR*, sent with *Send STDERR Message*, reports an error with a Source, a State (usually the
+  handler's current case) and a timestamp. Every handler's Error Handler uses it.
+
+A STDOUT message is broadcast only if its Verbosity Level is less than or equal to the
+application's verbosity threshold, set with *Set Verbosity*. Suggested levels:
+
+[cols="1,3",options="header"]
+|===
+|Level |Meaning
+|0 |Critical message
+|1 |Important message (the recommended threshold)
+|2 |Info message (the default level of a message)
+|3 |Debug message
+|===
+
+To receive the messages, for example in a logger or a status window, register the events from
+*Get Events* with an Event Structure.
+
+=== Starting and stopping the application
+
+The application's main VI calls *App Initialize* once at startup and *App Shutdown* once at the
+end.
+
+* App Initialize initializes Tag Engine, the STD Message Engine and the Handler Manager, and
+  returns a Stop Event and a command queue for the main VI.
+* App Shutdown stops every handler, deletes the Handler Manager, Tag Engine and STD Message Engine
+  data and, in a built application, quits LabVIEW.
+
+The framework keeps its data in data value references. A data value reference is released when
+the top-level VI that created it stops, so call App Initialize from the VI that runs for the life
+of the application.
+
+=== Tag Engine
+
+Handlers are encouraged to use Tag Engine tags as their public API: the handler creates the tags
+it owns in its *Build Tags* override, and other code reads them, watches their ValChange events,
+and sends SetRequests to the handler.
+
+=== Error codes
+
+[cols="1,3,2",options="header"]
+|===
+|Code |Meaning |Returned by
+|538000 |Handler not found |Lookup Handler, Stop Handler
+|538001 |Timed out waiting for handlers to stop |Stop Handler, Stop All Handlers
+|538003 |A handler with that name is already registered |Register Handler, Pre-Launch Init
+|538005 |Unknown command |Process_Template.vi, UI_Template.vi
+|===

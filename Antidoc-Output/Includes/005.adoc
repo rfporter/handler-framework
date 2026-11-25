@@ -1,0 +1,119 @@
+== +++STD Core.lvclass+++
+
+
+*Responsibility:*
+STD Message Engine: application-wide STDOUT and STDERR messages, broadcast as user events.
+
+- Send STDOUT Message: printf-style output, filtered by verbosity level.
+- Send STDERR Message: error reporting. Every handler's Error Handler uses it.
+- Get Events: the two user events, to register in an event structure.
+- Set Verbosity: the threshold that STDOUT messages are filtered against.
+
+The state is held in a data value reference and created on first use.
+
+*Version:* 1.0.0.0
+
+[plantuml, format="svg", align="center"]
+....
+@startuml
+set namespaceSeparator :
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassBorderColor #555555
+skinparam ClassFontColor #000000
+skinparam ClassHeaderBackgroundColor #808080
+
+skinparam top to bottom direction
+class "Handler Framework.lvlib:STD Core" {
+{field} -Verbosity Threshold : I32
+{field} -STDOUT Event : NoType
+{field} -STDERR Event : NoType
+{static} {method} -Get DVR()
+{static} {method} +Get Events()
+{static} {method} +Set Verbosity()
+{static} {method} +Send STDERR Message()
+{static} {method} +Send STDOUT Message()
+{static} {method} +Destruct()
+
+}
+
+
+
+@enduml
+....
+
+=== Methods
+
+.Functions (non private scope only)
+[cols="<.<4a,<.<8a,<.<12d,<.<1a,<.<1a,<.<1a", %autowidth, frame=all, grid=all, stripes=none]
+|===
+|Name |Connector pane |Description |S. |R. |I.
+
+|+++Get Events+++
+
+|image::Handler Framework.lvlib-STD Core.lvclass-Get Events.vi.png[Handler Framework.lvlib:STD Core.lvclass:Get Events.vi]
+|Returns the STDOUT and STDERR user events.
+
+Register them in an event structure to receive every STDOUT and STDERR message broadcast in the application.
+|image::empty.png[empty.png]
+|image::empty.png[empty.png]
+|image::empty.png[empty.png]
+
+|+++Set Verbosity+++
+
+|image::Handler Framework.lvlib-STD Core.lvclass-Set Verbosity.vi.png[Handler Framework.lvlib:STD Core.lvclass:Set Verbosity.vi]
+|Sets the application-wide verbosity threshold.
+
+Send STDOUT Message broadcasts a message only if its Verbosity Level is less than or equal to this threshold. Suggested levels: 0 critical, 1 important, 2 info, 3 debug.
+
+The threshold starts at 0; 1 is recommended.
+|image::empty.png[empty.png]
+|image::empty.png[empty.png]
+|image::empty.png[empty.png]
+
+|+++Send STDERR Message+++
+
+|image::Handler Framework.lvlib-STD Core.lvclass-Send STDERR Message.vi.png[Handler Framework.lvlib:STD Core.lvclass:Send STDERR Message.vi]
+|Broadcasts the error in error on the STDERR user event, with Source, State and a timestamp. Does nothing if there is no error.
+
+Source defaults to the call chain; the handler name is recommended. State defaults to Idle and is typically the handler's current case.
+
+Warnings are sent only if Send Warnings? is TRUE. By default the error or warning is cleared from error out (Clear Errors & Warnings? TRUE).
+|image::empty.png[empty.png]
+|image::reentrancy-preallocated.png[reentrancy-preallocated.png]
+|image::inlined.png[inlined.png]
+
+|+++Send STDOUT Message+++
+
+|image::Handler Framework.lvlib-STD Core.lvclass-Send STDOUT Message.vi.png[Handler Framework.lvlib:STD Core.lvclass:Send STDOUT Message.vi]
+|Broadcasts a message on the STDOUT user event, like printf.
+
+The message is sent only if Verbosity Level (default 2, info) is less than or equal to the threshold set with Set Verbosity, and only if error in holds no error.
+
+Source defaults to the call chain; the handler name is recommended. Type defaults to GENERAL and can be used to filter messages.
+|image::empty.png[empty.png]
+|image::reentrancy-preallocated.png[reentrancy-preallocated.png]
+|image::inlined.png[inlined.png]
+
+|+++Destruct+++
+
+|image::Handler Framework.lvlib-STD Core.lvclass-Destruct.vi.png[Handler Framework.lvlib:STD Core.lvclass:Destruct.vi]
+|Destroys the STDOUT and STDERR user events and deletes the engine state.
+
+Call once at application shutdown, after all handlers have stopped. A later call to any STD Message Engine VI creates new events, so listeners must register again.
+|image::empty.png[empty.png]
+|image::empty.png[empty.png]
+|image::empty.png[empty.png]
+|===
+
+**S**cope: image:scope-protected.png[] -> Protected | image:scope-community.png[] -> Community
+
+**R**eentrancy: image:reentrancy-preallocated.png[] -> Preallocated reentrancy | image:reentrancy-shared.png[] -> Shared reentrancy
+
+**I**nlining: image:inlined.png[] -> Inlined
+
+=== Class Constant VIs
+
+[NOTE]
+====
+No Constant VIs Found
+====

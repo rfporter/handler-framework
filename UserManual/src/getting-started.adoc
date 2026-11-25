@@ -1,0 +1,24 @@
+== Getting Started
+
+A typical application uses {product} like this:
+
+. *Start up.* The main VI calls *App Initialize* with the application's name and version. Pass a
+  higher verbosity threshold while debugging.
+. *Create a handler class.* For each module, create a child class of the Handler class.
+  Override *Process* and copy *Process_Template.vi* into it. Add a case for every command the
+  handler accepts. Override *Build Tags* to create the handler's tags.
+. *Launch the handlers.* For each handler, the main VI calls *Pre-Launch Init* with a unique
+  name and then *Launch Process*, wiring the error from one to the other.
+. *Send commands.* Code that needs a handler to do something looks up its command queue with
+  *Lookup Handler* and adds the command with *Enqueue*. Code that only needs a handler's data
+  uses its tags.
+. *Report.* Handlers send status messages with *Send STDOUT Message*. Errors reach STDERR through
+  each handler's Error Handler. A logger or UI registers the events from *Get Events*.
+. *Shut down.* When the application stops, the main VI calls *App Shutdown*, which stops every
+  handler and releases the framework's data.
+
+TIP: Start a handler's Process VI from Process_Template.vi, and a UI loop that isn't a handler
+from UI_Template.vi.
+
+TIP: Use the handler's name as the Source of its STDOUT messages, so the messages can be told
+apart in the log.
