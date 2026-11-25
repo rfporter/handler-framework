@@ -14,9 +14,6 @@
 		<Property Name="server.vi.callsEnabled" Type="Bool">true</Property>
 		<Property Name="server.vi.propertiesEnabled" Type="Bool">true</Property>
 		<Property Name="specify.custom.address" Type="Bool">false</Property>
-		<Item Name="Utilities" Type="Folder">
-			<Item Name="Get Application Build Version.vi" Type="VI" URL="../Utilities/Get Application Build Version.vi"/>
-		</Item>
 		<Item Name="Handler Framework.lvlib" Type="Library" URL="../Handler Framework.lvlib"/>
 		<Item Name="LICENSE" Type="Document" URL="../LICENSE"/>
 		<Item Name="README.md" Type="Document" URL="../README.md"/>
@@ -38,9 +35,6 @@
 				<Item Name="whitespace.ctl" Type="VI" URL="/&lt;vilib&gt;/Utility/error.llb/whitespace.ctl"/>
 				<Item Name="Tag Engine.lvlib" Type="Library" URL="/&lt;vilib&gt;/Tag Engine/Tag Engine.lvlib"/>
 				<Item Name="Tag Engine Core.lvlib" Type="Library" URL="/&lt;vilib&gt;/Tag Engine/Tag Engine Core.lvlib"/>
-			</Item>
-			<Item Name="System" Type="VI" URL="System">
-				<Property Name="NI.PreserveRelativePath" Type="Bool">true</Property>
 			</Item>
 		</Item>
 		<Item Name="Build Specifications" Type="Build">
